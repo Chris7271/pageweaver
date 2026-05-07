@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>PageWeaver</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🤖</span>
+        <span class="title">PageWeaver</span>
+      </div>
+      <div class="actions">
+        <button id="btn-history" class="icon-btn" title="历史会话">📋</button>
+        <button id="btn-new" class="icon-btn" title="新会话（绑定到当前活动标签页）">＋</button>
+        <button id="btn-reload" class="icon-btn" title="重新读取绑定页面">↻</button>
+        <button id="btn-clear" class="icon-btn" title="删除当前会话">🗑</button>
+        <button id="btn-options" class="icon-btn" title="设置">⚙</button>
+      </div>
+    </header>
+
+    <!-- 当前页面状态条 -->
+    <section class="page-bar">
+      <div class="page-bar-row">
+        <span id="page-dot" class="dot"></span>
+        <span id="page-title" class="page-title">尚未读取页面</span>
+      </div>
+      <div id="page-meta" class="page-meta"></div>
+    </section>
+
+    <!-- 消息区 -->
+    <main id="messages" class="messages">
+      <div class="welcome">
+        <h2>👋 你好</h2>
+        <p>我会绑定到当前正在分析的页面，切换标签页不会丢失上下文。<br>
+           想分析其他页面，请先切到目标标签页，再点 ＋ 开启新会话；历史会话点 📋 查看。</p>
+        <div class="suggestions">
+          <button class="chip">总结这个页面</button>
+          <button class="chip">提取关键信息和要点</button>
+          <button class="chip">用通俗语言解释</button>
+          <button class="chip">这个页面的主要观点是什么？</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 输入区 -->
+    <footer class="composer">
+      <div class="composer-row">
+        <label class="opt">
+          <input type="checkbox" id="opt-include-page" checked />
+          <span>附带页面内容</span>
+        </label>
+        <label class="opt">
+          <input type="checkbox" id="opt-auto-scroll" checked />
+          <span>自动滚动加载</span>
+        </label>
+        <label class="opt" title="允许模型在页面信息不足时联网检索补充">
+          <input type="checkbox" id="opt-web-search" checked />
+          <span>🌐 联网</span>
+        </label>
+        <span id="model-tag" class="model-tag">未配置模型</span>
+      </div>
+      <div class="composer-input">
+        <textarea
+          id="input"
+          rows="2"
+          placeholder="输入问题…(Enter 发送 / Shift+Enter 换行)"
+        ></textarea>
+        <button id="btn-send" class="send-btn" title="发送">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+        <button id="btn-stop" class="stop-btn hidden" title="停止生成">■</button>
+      </div>
+    </footer>
+
+    <!-- 历史会话抽屉（默认隐藏） -->
+    <div id="history-overlay" class="history-overlay hidden">
+      <div class="history-panel">
+        <div class="history-header">
+          <span class="history-title">历史会话</span>
+          <div class="history-actions">
+            <button id="btn-export" class="icon-btn" title="导出全部为 JSON 备份">📤</button>
+            <button id="btn-import" class="icon-btn" title="从 JSON 备份导入">📥</button>
+            <button id="btn-history-close" class="icon-btn" title="关闭">✕</button>
+          </div>
+          <input type="file" id="import-file" accept="application/json,.json" hidden />
+        </div>
+        <div id="history-list" class="history-list">
+          <div class="history-empty">暂无历史会话</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第三方库：必须在 sidepanel.js 之前加载 -->
+  <script src="marked.min.js"></script>
+  <script src="purify.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

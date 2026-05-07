@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 打包产物（发 Chrome Web Store 时生成）
+*.zip
+dist/
+build/
+
+# 运行时 / 调试
+*.log
+.eslintcache
+
+# 个人备份导出（不该进仓库）
+web-ai-assistant-backup-*.json
+pageweaver-backup-*.json
+
+# 如果将来引入 node 工具链
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
